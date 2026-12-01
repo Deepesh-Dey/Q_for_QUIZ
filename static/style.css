@@ -282,6 +282,21 @@ progress::-moz-progress-bar { background: var(--accent); }
   font-size: 1.4rem;
   font-weight: 700;
 }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 0; }
+.stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+}
+.stat dt { color: var(--muted); font-size: .85rem; }
+.stat dd { margin: .25rem 0 0; font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stats + .card { margin-top: 1rem; }
+.row-time { color: var(--muted); font-size: .85rem; }
 .section-title { margin: 1.75rem 0 .75rem; }
 .finding {
   background: var(--surface);
@@ -313,6 +328,7 @@ progress::-moz-progress-bar { background: var(--accent); }
   .card { padding: 1.15rem; }
   .score-card { flex-direction: column; text-align: center; }
   .option { flex-wrap: wrap; }
+  .stats { grid-template-columns: 1fr; }
 }
 
 /* A clean black-on-white report when printed. */

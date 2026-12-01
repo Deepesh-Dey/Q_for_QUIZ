@@ -137,7 +137,18 @@ class QuestionBank:
         order = {LIKELY: 0, POSSIBLE: 1, RECOVERED: 2}
         found.sort(key=lambda m: (order[m["status"]], m["questions"][0]["number"]))
 
+        # Only report times if every answer has one, so a total is never partial.
+        times = [a["time_ms"] for a in answers]
+        timed = bool(times) and None not in times
+        followups = [a for a in answers if a["is_followup"]]
+
         return {
+            "total_time_ms": sum(times) if timed else None,
+            "average_time_ms": round(sum(times) / len(times)) if timed else None,
+            "followups": {
+                "fixed": sum(1 for a in followups if a["is_correct"]),
+                "total": len(followups),
+            },
             "score": sum(1 for a in answers if a["is_correct"] and not a["is_followup"]),
             "total": len(self.questions),
             "misconceptions": found,
@@ -155,4 +166,5 @@ class QuestionBank:
             "chosen": self.option(question_id, answer["option_id"])["text"],
             "correct_answer": self.correct_option(question_id)["text"],
             "is_correct": bool(answer["is_correct"]),
+            "time_ms": answer["time_ms"],
         }

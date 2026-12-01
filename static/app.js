@@ -12,6 +12,8 @@ const state = {
   previousFeedback: null, // explanation shown above a follow-up
   selected: null,
   feedback: null,         // set once the current question has been answered
+  shownAt: 0,             // when the current question appeared
+  timeMs: 0,              // time taken to answer it
   summary: null,
   reviewOpen: false,
   busy: false,
@@ -63,6 +65,13 @@ function rich(bilingual) {
     }
   }
   return nodes;
+}
+
+function duration(ms) {
+  if (ms === null) return "–"; // answered before timing was recorded
+  const seconds = Math.max(1, Math.round(ms / 1000));
+  if (seconds < 60) return t("seconds", { s: seconds });
+  return t("minutes", { m: Math.floor(seconds / 60), s: seconds % 60 });
 }
 
 // ---------- talking to the server ----------
@@ -118,6 +127,7 @@ function applyStep(data) {
   state.selected = null;
   state.feedback = null;
   state.screen = "question";
+  state.shownAt = performance.now();
 }
 
 async function startQuiz() {
@@ -143,12 +153,16 @@ async function submitAnswer() {
   state.feedback = await api(`/sessions/${state.sessionId}/answers`, {
     question_id: state.question.id,
     option_id: state.selected,
-    lang: state.lang
+    lang: state.lang,
+    time_ms: state.timeMs
   });
 }
 
 function check() {
-  if (state.selected && !state.feedback) run(submitAnswer);
+  if (!state.selected || state.feedback || state.busy) return;
+  // Measured once here, so a network retry does not add to the time.
+  state.timeMs = Math.round(performance.now() - state.shownAt);
+  run(submitAnswer);
 }
 
 function restart() {
@@ -274,7 +288,21 @@ function answerRow(detail) {
       el("span", { class: "row-status" }, detail.is_correct ? `✓ ${t("right")}` : `✕ ${t("wrong")}`)),
     el("p", {}, rich(detail.prompt)),
     el("p", {}, `${t("yourAnswer")}: `, rich(detail.chosen)),
-    !detail.is_correct && el("p", {}, `${t("correctAnswer")}: `, rich(detail.correct_answer)));
+    !detail.is_correct && el("p", {}, `${t("correctAnswer")}: `, rich(detail.correct_answer)),
+    el("p", { class: "row-time" }, `${t("timeTaken")}: ${duration(detail.time_ms)}`));
+}
+
+function statTiles({ total_time_ms, average_time_ms, followups }) {
+  const fixed = followups.total
+    ? t("fixedCount", { fixed: followups.fixed, total: followups.total })
+    : t("notNeeded");
+  const tiles = [
+    ["timeTaken", duration(total_time_ms)],
+    ["averageTime", duration(average_time_ms)],
+    ["followupsFixed", fixed]
+  ];
+  return el("dl", { class: "stats" },
+    tiles.map(([label, value]) => el("div", { class: "stat" }, el("dt", {}, t(label)), el("dd", {}, value))));
 }
 
 function misconceptionCard(item) {
@@ -301,6 +329,7 @@ function summaryScreen() {
       el("div", {},
         el("h1", { tabindex: "-1" }, t("summaryTitle")),
         el("p", { class: "lead" }, t("scoreText", { score, total })))),
+    statTiles(state.summary),
     misconceptions.length
       ? [el("h2", { class: "section-title" }, t("findingsTitle")), misconceptions.map(misconceptionCard)]
       : el("div", { class: "card all-clear" },

@@ -33,4 +33,4 @@ with db.connect(path) as conn:
     print("\nAnswers")
     print_table(db.get_answers(conn, session["id"]),
                 ["id", "question_id", "is_followup", "option_id", "is_correct",
-                 "misconception_id", "lang", "answered_at"])
+                 "misconception_id", "lang", "time_ms", "answered_at"])

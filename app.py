@@ -11,6 +11,7 @@ from quiz import QuestionBank
 
 BASE_DIR = Path(__file__).resolve().parent
 LANGUAGES = ("en", "ta")
+MAX_TIME_MS = 60 * 60 * 1000  # longer gaps are recorded as one hour
 
 
 def error(message, status):
@@ -74,6 +75,12 @@ def create_app(db_path=None):
             return error("question_id and option_id are required", 400)
         if lang not in LANGUAGES:
             return error("lang must be 'en' or 'ta'", 400)
+        time_ms = body.get("time_ms")  # optional: time spent on this question
+        if time_ms is not None:
+            # type() rather than isinstance(), because True is also an int.
+            if type(time_ms) is not int or time_ms < 0:
+                return error("time_ms must be a whole number, 0 or more", 400)
+            time_ms = min(time_ms, MAX_TIME_MS)
 
         with db.connect(path) as conn:
             if db.get_session(conn, session_id) is None:
@@ -95,6 +102,7 @@ def create_app(db_path=None):
                     is_correct=bool(option.get("correct")),
                     misconception_id=option.get("misconception"),
                     lang=lang,
+                    time_ms=time_ms,
                 )
             except sqlite3.IntegrityError:
                 # Two identical requests raced; the UNIQUE constraint caught it.

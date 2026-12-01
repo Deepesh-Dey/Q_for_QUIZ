@@ -7,5 +7,3 @@ __pycache__/
 node_modules/
 dist/
 .env
-# private preparation notes for the screen recording
-DEMO_SCRIPT.md

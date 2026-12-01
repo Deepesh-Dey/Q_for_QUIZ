@@ -179,3 +179,53 @@ def test_summary_possible_when_followup_shows_a_different_mistake(client, bank):
     })
     assert statuses(client, sid) == {
         "ADD_ACROSS": "possible", "MULTIPLY_INSTEAD_OF_ADD": "possible"}
+
+
+def timed_answer(client, sid, question_id, option_id, time_ms):
+    return client.post(f"/api/sessions/{sid}/answers",
+                       json={"question_id": question_id, "option_id": option_id,
+                             "time_ms": time_ms})
+
+
+def test_report_includes_times_and_followups(client, bank, db_path):
+    sid = start(client)["session_id"]
+    timed_answer(client, sid, "q1", wrong_option(bank, "q1"), 9000)
+    timed_answer(client, sid, "q1f", bank.correct_option("q1f")["id"], 3000)
+    for qid in ("q2", "q3", "q4", "q5"):
+        timed_answer(client, sid, qid, bank.correct_option(qid)["id"], 2000)
+
+    summary = client.get(f"/api/sessions/{sid}/summary").get_json()
+    assert summary["total_time_ms"] == 20000
+    assert summary["average_time_ms"] == 3333
+    assert summary["followups"] == {"fixed": 1, "total": 1}
+    assert summary["review"][0]["time_ms"] == 9000
+    with db.connect(db_path) as conn:
+        assert db.get_answers(conn, sid)[0]["time_ms"] == 9000
+
+
+def test_times_are_omitted_when_not_recorded(client, bank):
+    sid = play(client, bank)  # sends no time_ms
+    summary = client.get(f"/api/sessions/{sid}/summary").get_json()
+    assert summary["total_time_ms"] is None
+    assert summary["average_time_ms"] is None
+    assert summary["followups"] == {"fixed": 0, "total": 0}
+
+
+def test_invalid_time_is_rejected_and_long_time_is_capped(client, db_path):
+    sid = start(client)["session_id"]
+    for bad in (-1, 1.5, "10", True):
+        assert timed_answer(client, sid, "q1", "a", bad).status_code == 400
+    assert timed_answer(client, sid, "q1", "a", 10**12).status_code == 200
+    with db.connect(db_path) as conn:
+        assert db.get_answers(conn, sid)[0]["time_ms"] == 60 * 60 * 1000
+
+
+def test_older_database_gets_the_time_column(tmp_path):
+    path = tmp_path / "old.db"
+    with db.connect(path) as conn:
+        conn.executescript(db.SCHEMA.replace("    time_ms          INTEGER,\n", ""))
+    db.init_db(path)
+    db.init_db(path)  # running it again must be harmless
+    with db.connect(path) as conn:
+        columns = [row["name"] for row in conn.execute("PRAGMA table_info(answers)")]
+    assert columns.count("time_ms") == 1

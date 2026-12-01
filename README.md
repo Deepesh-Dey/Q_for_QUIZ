@@ -12,7 +12,8 @@ A five-question quiz on fractions that looks for the reason behind a wrong answe
 - A separate, short explanation for every wrong option
 - Every answer saved in a SQLite database
 - A final report that labels each misconception as **likely**, **possible** or **recovered**, with a practice tip and the questions where it appeared
-- A review of all answers, and a print-friendly report
+- Time taken, average time per question and follow-ups answered correctly
+- A review of all answers with the time for each, and a print-friendly report
 - English and Tamil (தமிழ்), switchable at any point without losing progress
 - Light and dark themes
 - Resumes where the student stopped if the page is reloaded
@@ -94,6 +95,10 @@ The report then classifies each misconception:
 
 The score counts only the five main questions answered correctly on the first try.
 
+### Time taken
+
+Each question is timed from when it appears until the student checks the answer. Time spent on the feedback after answering is not counted. The total adds up all questions, including follow-ups, and the average is per question answered. There is no time limit.
+
 ## Misconceptions
 
 | ID | The student thinks or does this | Tested in |
@@ -126,14 +131,14 @@ tests/            Automated tests
 |---|---|---|
 | `POST /api/sessions` | Start a quiz and get the first question. Body: `{"lang": "en"}` | 400 unsupported language |
 | `GET /api/sessions/<id>/next` | Get the current question or follow-up, or `"done": true` | 404 unknown session |
-| `POST /api/sessions/<id>/answers` | Save an answer and get feedback. Body: `{"question_id", "option_id", "lang"}` | 400 invalid input, 404 unknown session, 409 repeated or out-of-order answer |
+| `POST /api/sessions/<id>/answers` | Save an answer and get feedback. Body: `{"question_id", "option_id", "lang", "time_ms"}` (`time_ms` is optional) | 400 invalid input, 404 unknown session, 409 repeated or out-of-order answer |
 | `GET /api/sessions/<id>/summary` | Get the score, misconceptions and answer review | 404 unknown session, 409 quiz not finished |
 
 ## Database
 
 **sessions**: `id`, `lang`, `started_at`, `completed_at`
 
-**answers**: `id`, `session_id`, `question_id`, `is_followup`, `option_id`, `is_correct`, `misconception_id`, `lang`, `answered_at`
+**answers**: `id`, `session_id`, `question_id`, `is_followup`, `option_id`, `is_correct`, `misconception_id`, `lang`, `answered_at`, `time_ms`
 
 Each question can be answered only once per session. Times are stored in UTC.
 
@@ -147,6 +152,8 @@ Each question can be answered only once per session. Times are stored in UTC.
 
 **The server checks every answer.** The browser never receives which option is correct along with a question. The server also rejects repeated or out-of-order answers.
 
+**Time is recorded, not limited.** A countdown can push students to rush or guess, and a wrong answer would then say less about their understanding. Time is shown only in the final report.
+
 **Questions are kept in a data file.** A teacher or content writer can correct wording or a translation in `questions.json` without changing program code. The tests catch missing translations or unmapped options.
 
 **Both languages are sent together.** The browser already has the English and Tamil text, so switching is instant and does not affect the quiz. The language and theme are remembered in the browser.
@@ -157,6 +164,7 @@ Each question can be answered only once per session. Times are stored in UTC.
 
 - The Tamil text has not yet been reviewed by a Tamil speaker.
 - With three options and one follow-up, a student can sometimes guess correctly. The report is a hint for a teacher, not a final judgement.
+- The browser measures time, so it should be treated as a guide. Reloading the page restarts the timer for that question, time away from the screen is included, and one question is capped at one hour.
 - There are no user accounts. A quiz attempt is remembered only in the browser that started it.
 - The built-in Flask server is meant for local use. A public deployment would need a production server.
 
@@ -167,5 +175,4 @@ Each question can be answered only once per session. Times are stored in UTC.
 3. A teacher view showing common misconceptions across a class
 4. Student sign-in and a history of progress
 5. PostgreSQL or Supabase for use by many students at once
-6. Recording the time spent on each question
-7. AI-suggested follow-up questions, checked by a teacher before students see them
+6. AI-suggested follow-up questions, checked by a teacher before students see them

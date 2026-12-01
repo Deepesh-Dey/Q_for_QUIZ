@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS answers (
     misconception_id TEXT,
     lang             TEXT NOT NULL,
     answered_at      TEXT NOT NULL,
+    time_ms          INTEGER,
     UNIQUE (session_id, question_id)
 );
 """
@@ -46,6 +47,10 @@ def connect(path):
 def init_db(path):
     with connect(path) as conn:
         conn.executescript(SCHEMA)
+        # Databases created before timing was added get the new column.
+        columns = [row["name"] for row in conn.execute("PRAGMA table_info(answers)")]
+        if "time_ms" not in columns:
+            conn.execute("ALTER TABLE answers ADD COLUMN time_ms INTEGER")
 
 
 def create_session(conn, session_id, lang):
@@ -66,13 +71,13 @@ def get_answers(conn, session_id):
 
 
 def add_answer(conn, session_id, question_id, is_followup, option_id,
-               is_correct, misconception_id, lang):
+               is_correct, misconception_id, lang, time_ms=None):
     conn.execute(
         """INSERT INTO answers (session_id, question_id, is_followup, option_id,
-                                is_correct, misconception_id, lang, answered_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                                is_correct, misconception_id, lang, answered_at, time_ms)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         (session_id, question_id, int(is_followup), option_id,
-         int(is_correct), misconception_id, lang, now()),
+         int(is_correct), misconception_id, lang, now(), time_ms),
     )
 
 
