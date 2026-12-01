@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fraction Check</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232f5bd0'/><path d='M16 16V5a11 11 0 1 1-11 11z' fill='white'/></svg>">
+  <script>
+    // Apply the saved theme before the page is drawn, to avoid a flash.
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (!theme) theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" id="skip-link"></a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span id="app-name"></span>
+      </span>
+      <div class="controls">
+        <label class="sr-only" for="lang-select" id="lang-label"></label>
+        <select id="lang-select" class="control">
+          <option value="en" lang="en">English</option>
+          <option value="ta" lang="ta">தமிழ்</option>
+        </select>
+        <button type="button" id="theme-toggle" class="control"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="card">This quiz needs JavaScript to run.</p></noscript>
+    <div id="error" class="alert" role="alert" hidden></div>
+    <div id="view"></div>
+  </main>
+
+  <script src="/static/strings.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
