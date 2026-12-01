@@ -1,4 +1,5 @@
 import db
+from app import create_app
 
 
 def start(client, lang="en"):
@@ -229,3 +230,15 @@ def test_older_database_gets_the_time_column(tmp_path):
     with db.connect(path) as conn:
         columns = [row["name"] for row in conn.execute("PRAGMA table_info(answers)")]
     assert columns.count("time_ms") == 1
+
+
+def test_restarting_the_server_starts_afresh_but_keeps_answers(client, db_path):
+    sid = start(client)["session_id"]
+    answer(client, sid, "q1", "a")
+
+    restarted = create_app(db_path).test_client()
+    assert restarted.get(f"/api/sessions/{sid}/next").status_code == 404
+    assert restarted.get(f"/api/sessions/{sid}/summary").status_code == 404
+    assert answer(restarted, sid, "q2", "b").status_code == 404
+    with db.connect(db_path) as conn:
+        assert len(db.get_answers(conn, sid)) == 1

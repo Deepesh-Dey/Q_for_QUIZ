@@ -24,6 +24,10 @@ def create_app(db_path=None):
     bank = QuestionBank(BASE_DIR / "questions.json")
     db.init_db(path)
 
+    # Quizzes started since the server was launched. Only these can be continued,
+    # so restarting the server begins afresh. Saved answers stay in the database.
+    active_sessions = set()
+
     def state(answers):
         """What the browser needs to draw the current step of the quiz."""
         question_id = bank.next_question_id(answers)
@@ -53,12 +57,13 @@ def create_app(db_path=None):
         session_id = uuid.uuid4().hex
         with db.connect(path) as conn:
             db.create_session(conn, session_id, lang)
+        active_sessions.add(session_id)
         return jsonify({"session_id": session_id, **state([])}), 201
 
     @app.get("/api/sessions/<session_id>/next")
     def next_question(session_id):
         with db.connect(path) as conn:
-            if db.get_session(conn, session_id) is None:
+            if session_id not in active_sessions:
                 return error("session not found", 404)
             answers = db.get_answers(conn, session_id)
         return jsonify(state(answers))
@@ -83,7 +88,7 @@ def create_app(db_path=None):
             time_ms = min(time_ms, MAX_TIME_MS)
 
         with db.connect(path) as conn:
-            if db.get_session(conn, session_id) is None:
+            if session_id not in active_sessions:
                 return error("session not found", 404)
 
             expected = bank.next_question_id(db.get_answers(conn, session_id))
@@ -121,7 +126,7 @@ def create_app(db_path=None):
     @app.get("/api/sessions/<session_id>/summary")
     def summary(session_id):
         with db.connect(path) as conn:
-            if db.get_session(conn, session_id) is None:
+            if session_id not in active_sessions:
                 return error("session not found", 404)
             answers = db.get_answers(conn, session_id)
         if bank.next_question_id(answers) is not None:

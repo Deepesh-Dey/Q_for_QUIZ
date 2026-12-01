@@ -16,7 +16,7 @@ A five-question quiz on fractions that looks for the reason behind a wrong answe
 - A review of all answers with the time for each, and a print-friendly report
 - English and Tamil (தமிழ்), switchable at any point without losing progress
 - Light and dark themes
-- Resumes where the student stopped if the page is reloaded
+- Resumes where the student stopped if the page is reloaded; restarting the server begins a new quiz
 - Works on phones and with the keyboard (keys 1, 2, 3 and Enter)
 - Fractions shown with the numerator above the denominator
 
@@ -148,7 +148,7 @@ Each question can be answered only once per session. Times are stored in UTC.
 
 **A follow-up separates a slip from a real gap.** One wrong answer could be a misread or a guess. Asking about the same idea again gives a second piece of evidence.
 
-**The quiz position comes from the saved answers.** The server does not keep a separate "current question" value. It reads the saved answers and works out what comes next. This means there is only one record to keep correct, and reloading the page continues from the right place.
+**The quiz position comes from the saved answers.** The server does not keep a separate "current question" value. It reads the saved answers and works out what comes next. This means there is only one record to keep correct, and reloading the page continues from the right place. This applies while the server is running. After a restart, the app opens at the start page, and earlier answers remain in the database.
 
 **The server checks every answer.** The browser never receives which option is correct along with a question. The server also rejects repeated or out-of-order answers.
 
@@ -165,7 +165,7 @@ Each question can be answered only once per session. Times are stored in UTC.
 - The Tamil text has not yet been reviewed by a Tamil speaker.
 - With three options and one follow-up, a student can sometimes guess correctly. The report is a hint for a teacher, not a final judgement.
 - The browser measures time, so it should be treated as a guide. Reloading the page restarts the timer for that question, time away from the screen is included, and one question is capped at one hour.
-- There are no user accounts. A quiz attempt is remembered only in the browser that started it.
+- There are no user accounts. A quiz attempt is remembered only in the browser that started it, and cannot be continued after the server restarts.
 - The built-in Flask server is meant for local use. A public deployment would need a production server.
 
 ## What I would build next
