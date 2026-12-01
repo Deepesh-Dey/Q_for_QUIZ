@@ -1,0 +1,171 @@
+{
+  "misconceptions": {
+    "BIGGER_DENOMINATOR": {
+      "name": { "en": "Bigger denominator means bigger fraction", "ta": "பெரிய பகுதி என்றால் பெரிய பின்னம்" },
+      "description": { "en": "Thinks a fraction is larger because its bottom number is larger.", "ta": "கீழே உள்ள எண் பெரியதாக இருப்பதால் பின்னமும் பெரியது என்று நினைப்பது." },
+      "tip": { "en": "Cut two equal rotis into different numbers of pieces and compare one piece from each.", "ta": "ஒரே அளவுள்ள இரண்டு ரொட்டிகளை வெவ்வேறு எண்ணிக்கையில் துண்டுகளாக்கி, ஒவ்வொன்றிலும் ஒரு துண்டை ஒப்பிடுங்கள்." }
+    },
+    "SAME_NUMERATOR_EQUAL": {
+      "name": { "en": "Same numerator means equal", "ta": "ஒரே தொகுதி என்றால் சமம்" },
+      "description": { "en": "Thinks fractions with the same top number have the same value.", "ta": "மேலே உள்ள எண் ஒன்றாக இருந்தால் பின்னங்கள் சமம் என்று நினைப்பது." },
+      "tip": { "en": "Draw both fractions on bars of the same length and see how big each part is.", "ta": "ஒரே நீளமுள்ள பட்டைகளில் இரண்டு பின்னங்களையும் வரைந்து, ஒவ்வொரு பங்கின் அளவையும் பாருங்கள்." }
+    },
+    "ADD_ACROSS": {
+      "name": { "en": "Adding tops and bottoms", "ta": "தொகுதியையும் பகுதியையும் தனித்தனியாகக் கூட்டுதல்" },
+      "description": { "en": "Adds the numerators together and the denominators together.", "ta": "தொகுதிகளைத் தனியாகவும் பகுதிகளைத் தனியாகவும் கூட்டுவது." },
+      "tip": { "en": "Make the denominators the same first, then add only the numerators.", "ta": "முதலில் பகுதிகளை ஒன்றாக்குங்கள். பிறகு தொகுதிகளை மட்டும் கூட்டுங்கள்." }
+    },
+    "MULTIPLY_INSTEAD_OF_ADD": {
+      "name": { "en": "Multiplying instead of adding", "ta": "கூட்டலுக்குப் பதிலாகப் பெருக்குதல்" },
+      "description": { "en": "Multiplies the fractions when the question asks to add them.", "ta": "கூட்டச் சொன்னால் பின்னங்களைப் பெருக்குவது." },
+      "tip": { "en": "Check the sign first. Adding two parts should give more than either part.", "ta": "முதலில் குறியீட்டைப் பாருங்கள். இரண்டு பங்குகளைக் கூட்டினால் ஒவ்வொன்றையும் விடப் பெரிய விடை வர வேண்டும்." }
+    },
+    "ADD_SAME_TO_BOTH": {
+      "name": { "en": "Adding the same number to top and bottom", "ta": "தொகுதியிலும் பகுதியிலும் ஒரே எண்ணைக் கூட்டுதல்" },
+      "description": { "en": "Thinks adding the same number to both parts keeps the value the same.", "ta": "இரண்டு பகுதிகளிலும் ஒரே எண்ணைக் கூட்டினால் மதிப்பு மாறாது என்று நினைப்பது." },
+      "tip": { "en": "To make an equivalent fraction, multiply or divide both numbers by the same number.", "ta": "சமான பின்னம் பெற, இரண்டு எண்களையும் ஒரே எண்ணால் பெருக்குங்கள் அல்லது வகுங்கள்." }
+    },
+    "CHANGE_ONE_PART": {
+      "name": { "en": "Changing only one part", "ta": "ஒரு பகுதியை மட்டும் மாற்றுதல்" },
+      "description": { "en": "Changes only the top or only the bottom to make an equivalent fraction.", "ta": "சமான பின்னம் பெற மேல் எண்ணை மட்டும் அல்லது கீழ் எண்ணை மட்டும் மாற்றுவது." },
+      "tip": { "en": "Whatever you multiply the top by, multiply the bottom by too.", "ta": "மேலே எந்த எண்ணால் பெருக்குகிறீர்களோ, கீழேயும் அதே எண்ணால் பெருக்குங்கள்." }
+    },
+    "DIVIDE_BY_NUMERATOR": {
+      "name": { "en": "Dividing by the numerator", "ta": "தொகுதியால் வகுத்தல்" },
+      "description": { "en": "Divides the whole number by the top number instead of the bottom number.", "ta": "முழு எண்ணைக் கீழ் எண்ணால் வகுக்காமல் மேல் எண்ணால் வகுப்பது." },
+      "tip": { "en": "The denominator says how many equal groups to make. Divide by it first.", "ta": "எத்தனை சம குழுக்கள் என்பதைப் பகுதி சொல்கிறது. முதலில் அதனால் வகுங்கள்." }
+    },
+    "FORGET_TO_MULTIPLY": {
+      "name": { "en": "Forgetting to multiply by the numerator", "ta": "தொகுதியால் பெருக்க மறத்தல்" },
+      "description": { "en": "Finds one equal part but does not take as many parts as the numerator says.", "ta": "ஒரு சம பங்கைக் கண்டுபிடித்துவிட்டு, தொகுதி சொல்லும் அளவு பங்குகளை எடுக்காமல் விடுவது." },
+      "tip": { "en": "Divide by the bottom number, then multiply by the top number.", "ta": "கீழ் எண்ணால் வகுத்து, பிறகு மேல் எண்ணால் பெருக்குங்கள்." }
+    },
+    "CANT_COMPARE_DIFFERENT_DENOMINATORS": {
+      "name": { "en": "Different denominators cannot be compared", "ta": "வெவ்வேறு பகுதிகளை ஒப்பிட முடியாது" },
+      "description": { "en": "Thinks fractions with different bottom numbers cannot be compared.", "ta": "கீழ் எண்கள் வேறாக இருந்தால் பின்னங்களை ஒப்பிட முடியாது என்று நினைப்பது." },
+      "tip": { "en": "Rewrite both fractions with the same denominator, then compare the numerators.", "ta": "இரண்டு பின்னங்களையும் ஒரே பகுதி கொண்டதாக மாற்றி, தொகுதிகளை ஒப்பிடுங்கள்." }
+    }
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": { "en": "Which is bigger: {1/3} or {1/5}?", "ta": "எது பெரியது: {1/3} அல்லது {1/5}?" },
+      "reinforce": { "en": "Fewer pieces means each piece is bigger, so {1/3} is more than {1/5}.", "ta": "துண்டுகள் குறைவாக இருந்தால் ஒவ்வொரு துண்டும் பெரியது. எனவே {1/3} என்பது {1/5}-ஐ விடப் பெரியது." },
+      "options": [
+        { "id": "a", "text": { "en": "{1/3}", "ta": "{1/3}" }, "correct": true },
+        { "id": "b", "text": { "en": "{1/5}", "ta": "{1/5}" }, "misconception": "BIGGER_DENOMINATOR",
+          "explanation": { "en": "5 is bigger than 3, but here it means the whole is cut into 5 pieces. More pieces make each piece smaller, so {1/5} is less than {1/3}.", "ta": "3-ஐ விட 5 பெரியது. ஆனால் இங்கே முழுப்பொருள் 5 துண்டுகளாக வெட்டப்படுகிறது. துண்டுகள் அதிகமானால் ஒவ்வொன்றும் சிறியதாகும், எனவே {1/5} என்பது {1/3}-ஐ விடச் சிறியது." } },
+        { "id": "c", "text": { "en": "They are equal", "ta": "இரண்டும் சமம்" }, "misconception": "SAME_NUMERATOR_EQUAL",
+          "explanation": { "en": "Both show 1 piece, but the pieces are not the same size. One of 3 pieces is bigger than one of 5 pieces.", "ta": "இரண்டிலும் 1 துண்டுதான், ஆனால் துண்டுகளின் அளவு ஒன்றல்ல. 3 துண்டுகளில் ஒன்று, 5 துண்டுகளில் ஒன்றை விடப் பெரியது." } }
+      ],
+      "followup": {
+        "id": "q1f",
+        "prompt": { "en": "Which is bigger: {1/4} or {1/8}?", "ta": "எது பெரியது: {1/4} அல்லது {1/8}?" },
+        "reveal": { "en": "A roti cut into 4 pieces gives bigger pieces than a roti cut into 8.", "ta": "8 துண்டுகளாக வெட்டிய ரொட்டியை விட, 4 துண்டுகளாக வெட்டிய ரொட்டியின் துண்டுகள் பெரியவை." },
+        "options": [
+          { "id": "a", "text": { "en": "{1/8}", "ta": "{1/8}" }, "misconception": "BIGGER_DENOMINATOR",
+            "explanation": { "en": "8 pieces are more pieces, not bigger pieces. Each eighth is only half the size of a quarter.", "ta": "8 என்றால் அதிகத் துண்டுகள், பெரிய துண்டுகள் அல்ல. எட்டில் ஒரு பங்கு, கால் பங்கில் பாதி அளவுதான்." } },
+          { "id": "b", "text": { "en": "{1/4}", "ta": "{1/4}" }, "correct": true },
+          { "id": "c", "text": { "en": "They are equal", "ta": "இரண்டும் சமம்" }, "misconception": "SAME_NUMERATOR_EQUAL",
+            "explanation": { "en": "The top numbers match, but the piece sizes do not. A quarter is bigger than an eighth.", "ta": "மேல் எண்கள் ஒன்றுதான், ஆனால் துண்டுகளின் அளவு வேறு. கால் பங்கு, எட்டில் ஒரு பங்கை விடப் பெரியது." } }
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "prompt": { "en": "What is {1/2} + {1/3}?", "ta": "{1/2} + {1/3} எவ்வளவு?" },
+      "reinforce": { "en": "You made the denominators the same: {3/6} + {2/6} = {5/6}.", "ta": "பகுதிகளை ஒன்றாக்கினீர்கள்: {3/6} + {2/6} = {5/6}." },
+      "options": [
+        { "id": "a", "text": { "en": "{2/5}", "ta": "{2/5}" }, "misconception": "ADD_ACROSS",
+          "explanation": { "en": "We cannot add the bottom numbers, because they tell us the size of the pieces. Change both to sixths first: {3/6} + {2/6} = {5/6}.", "ta": "கீழ் எண்களைக் கூட்டக் கூடாது, ஏனெனில் அவை துண்டுகளின் அளவைக் குறிக்கின்றன. முதலில் இரண்டையும் ஆறில் பங்குகளாக மாற்றுங்கள்: {3/6} + {2/6} = {5/6}." } },
+        { "id": "b", "text": { "en": "{5/6}", "ta": "{5/6}" }, "correct": true },
+        { "id": "c", "text": { "en": "{1/6}", "ta": "{1/6}" }, "misconception": "MULTIPLY_INSTEAD_OF_ADD",
+          "explanation": { "en": "{1/6} is what you get by multiplying. Here we are adding, so write both as sixths and add: {3/6} + {2/6} = {5/6}.", "ta": "{1/6} என்பது பெருக்கினால் கிடைக்கும் விடை. இங்கே கூட்ட வேண்டும், எனவே இரண்டையும் ஆறில் பங்குகளாக எழுதிக் கூட்டுங்கள்: {3/6} + {2/6} = {5/6}." } }
+      ],
+      "followup": {
+        "id": "q2f",
+        "prompt": { "en": "What is {1/4} + {1/2}?", "ta": "{1/4} + {1/2} எவ்வளவு?" },
+        "reveal": { "en": "{1/2} is the same as {2/4}, and {1/4} + {2/4} = {3/4}.", "ta": "{1/2} என்பது {2/4}-க்குச் சமம். {1/4} + {2/4} = {3/4}." },
+        "options": [
+          { "id": "a", "text": { "en": "{3/4}", "ta": "{3/4}" }, "correct": true },
+          { "id": "b", "text": { "en": "{2/6}", "ta": "{2/6}" }, "misconception": "ADD_ACROSS",
+            "explanation": { "en": "This adds the tops and the bottoms separately. First write {1/2} as {2/4}, then add only the top numbers.", "ta": "இது மேல் எண்களையும் கீழ் எண்களையும் தனித்தனியாகக் கூட்டுகிறது. முதலில் {1/2}-ஐ {2/4} என எழுதி, பிறகு மேல் எண்களை மட்டும் கூட்டுங்கள்." } },
+          { "id": "c", "text": { "en": "{1/8}", "ta": "{1/8}" }, "misconception": "MULTIPLY_INSTEAD_OF_ADD",
+            "explanation": { "en": "This multiplies the two fractions. The sign is plus, so make both quarters and add them.", "ta": "இது இரண்டு பின்னங்களையும் பெருக்குகிறது. குறியீடு கூட்டல், எனவே இரண்டையும் கால் பங்குகளாக மாற்றிக் கூட்டுங்கள்." } }
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "prompt": { "en": "Which fraction is equal to {1/2}?", "ta": "{1/2}-க்குச் சமமான பின்னம் எது?" },
+      "reinforce": { "en": "Multiplying top and bottom by 2 turns {1/2} into {2/4}.", "ta": "மேலும் கீழும் 2-ஆல் பெருக்கினால் {1/2} என்பது {2/4} ஆகும்." },
+      "options": [
+        { "id": "a", "text": { "en": "{2/3}", "ta": "{2/3}" }, "misconception": "ADD_SAME_TO_BOTH",
+          "explanation": { "en": "Adding 1 to the top and bottom changes the value. We must multiply both by the same number, like this: {1/2} = {2/4}.", "ta": "மேலும் கீழும் 1 கூட்டினால் மதிப்பு மாறிவிடும். இரண்டையும் ஒரே எண்ணால் பெருக்க வேண்டும்: {1/2} = {2/4}." } },
+        { "id": "b", "text": { "en": "{1/4}", "ta": "{1/4}" }, "misconception": "CHANGE_ONE_PART",
+          "explanation": { "en": "Only the bottom number was changed, so the pieces became smaller. Double the top as well to get {2/4}.", "ta": "கீழ் எண் மட்டும் மாறியதால் துண்டுகள் சிறியதாகிவிட்டன. மேல் எண்ணையும் இரட்டிப்பாக்கினால் {2/4} கிடைக்கும்." } },
+        { "id": "c", "text": { "en": "{2/4}", "ta": "{2/4}" }, "correct": true }
+      ],
+      "followup": {
+        "id": "q3f",
+        "prompt": { "en": "Which fraction is equal to {2/3}?", "ta": "{2/3}-க்குச் சமமான பின்னம் எது?" },
+        "reveal": { "en": "Multiply top and bottom by 2: {2/3} = {4/6}.", "ta": "மேலும் கீழும் 2-ஆல் பெருக்குங்கள்: {2/3} = {4/6}." },
+        "options": [
+          { "id": "a", "text": { "en": "{4/6}", "ta": "{4/6}" }, "correct": true },
+          { "id": "b", "text": { "en": "{3/4}", "ta": "{3/4}" }, "misconception": "ADD_SAME_TO_BOTH",
+            "explanation": { "en": "This adds 1 to both numbers, which changes the value. Multiply both numbers by the same number instead.", "ta": "இது இரண்டு எண்களிலும் 1 கூட்டுகிறது, அதனால் மதிப்பு மாறுகிறது. அதற்குப் பதிலாக இரண்டு எண்களையும் ஒரே எண்ணால் பெருக்குங்கள்." } },
+          { "id": "c", "text": { "en": "{2/6}", "ta": "{2/6}" }, "misconception": "CHANGE_ONE_PART",
+            "explanation": { "en": "Only the bottom number was doubled. The top number must be doubled too.", "ta": "கீழ் எண் மட்டுமே இரட்டிப்பாக்கப்பட்டது. மேல் எண்ணையும் இரட்டிப்பாக்க வேண்டும்." } }
+        ]
+      }
+    },
+    {
+      "id": "q4",
+      "prompt": { "en": "What is {3/4} of 12?", "ta": "12-இல் {3/4} பங்கு எவ்வளவு?" },
+      "reinforce": { "en": "12 split into 4 groups is 3 each, and 3 groups make 9.", "ta": "12-ஐ 4 குழுக்களாகப் பிரித்தால் ஒவ்வொன்றிலும் 3. அப்படி 3 குழுக்கள் சேர்ந்தால் 9." },
+      "options": [
+        { "id": "a", "text": { "en": "4", "ta": "4" }, "misconception": "DIVIDE_BY_NUMERATOR",
+          "explanation": { "en": "This divides 12 by the top number, 3. Divide by the bottom number, 4, to make 4 equal groups, then take 3 of them.", "ta": "இது 12-ஐ மேல் எண் 3-ஆல் வகுக்கிறது. 4 சம குழுக்கள் பெற கீழ் எண் 4-ஆல் வகுத்து, அவற்றில் 3 குழுக்களை எடுங்கள்." } },
+        { "id": "b", "text": { "en": "9", "ta": "9" }, "correct": true },
+        { "id": "c", "text": { "en": "3", "ta": "3" }, "misconception": "FORGET_TO_MULTIPLY",
+          "explanation": { "en": "3 is just one quarter of 12. We need three quarters, so multiply 3 by 3.", "ta": "3 என்பது 12-இல் ஒரு கால் பங்கு மட்டுமே. நமக்கு மூன்று கால் பங்குகள் வேண்டும், எனவே 3-ஐ 3-ஆல் பெருக்குங்கள்." } }
+      ],
+      "followup": {
+        "id": "q4f",
+        "prompt": { "en": "What is {2/3} of 12?", "ta": "12-இல் {2/3} பங்கு எவ்வளவு?" },
+        "reveal": { "en": "12 split into 3 groups is 4 each, and 2 groups make 8.", "ta": "12-ஐ 3 குழுக்களாகப் பிரித்தால் ஒவ்வொன்றிலும் 4. அப்படி 2 குழுக்கள் சேர்ந்தால் 8." },
+        "options": [
+          { "id": "a", "text": { "en": "6", "ta": "6" }, "misconception": "DIVIDE_BY_NUMERATOR",
+            "explanation": { "en": "This divides 12 by the top number, 2. Divide by 3 first, then multiply by 2.", "ta": "இது 12-ஐ மேல் எண் 2-ஆல் வகுக்கிறது. முதலில் 3-ஆல் வகுத்து, பிறகு 2-ஆல் பெருக்குங்கள்." } },
+          { "id": "b", "text": { "en": "4", "ta": "4" }, "misconception": "FORGET_TO_MULTIPLY",
+            "explanation": { "en": "4 is one third of 12. The question asks for two thirds, so take 2 groups of 4.", "ta": "4 என்பது 12-இல் மூன்றில் ஒரு பங்கு. கேள்வி மூன்றில் இரண்டு பங்கைக் கேட்கிறது, எனவே 4 கொண்ட 2 குழுக்களை எடுங்கள்." } },
+          { "id": "c", "text": { "en": "8", "ta": "8" }, "correct": true }
+        ]
+      }
+    },
+    {
+      "id": "q5",
+      "prompt": { "en": "Which is larger: {3/8} or {1/2}?", "ta": "எது பெரியது: {3/8} அல்லது {1/2}?" },
+      "reinforce": { "en": "{1/2} is the same as {4/8}, which is more than {3/8}.", "ta": "{1/2} என்பது {4/8}-க்குச் சமம். அது {3/8}-ஐ விடப் பெரியது." },
+      "options": [
+        { "id": "a", "text": { "en": "{3/8}", "ta": "{3/8}" }, "misconception": "BIGGER_DENOMINATOR",
+          "explanation": { "en": "8 is bigger than 2, but eighths are much smaller pieces than halves. {1/2} equals {4/8}, which is more than {3/8}.", "ta": "2-ஐ விட 8 பெரியது, ஆனால் எட்டில் பங்குகள் பாதியை விட மிகச் சிறிய துண்டுகள். {1/2} என்பது {4/8}-க்குச் சமம், அது {3/8}-ஐ விடப் பெரியது." } },
+        { "id": "b", "text": { "en": "They cannot be compared because the bottom numbers are different", "ta": "கீழ் எண்கள் வேறாக இருப்பதால் ஒப்பிட முடியாது" }, "misconception": "CANT_COMPARE_DIFFERENT_DENOMINATORS",
+          "explanation": { "en": "We can compare them by making the bottom numbers the same. {1/2} becomes {4/8}, and 4 pieces are more than 3.", "ta": "கீழ் எண்களை ஒன்றாக்கினால் ஒப்பிடலாம். {1/2} என்பது {4/8} ஆகும், 3 துண்டுகளை விட 4 துண்டுகள் அதிகம்." } },
+        { "id": "c", "text": { "en": "{1/2}", "ta": "{1/2}" }, "correct": true }
+      ],
+      "followup": {
+        "id": "q5f",
+        "prompt": { "en": "Which is larger: {2/5} or {1/2}?", "ta": "எது பெரியது: {2/5} அல்லது {1/2}?" },
+        "reveal": { "en": "In tenths, {2/5} = {4/10} and {1/2} = {5/10}.", "ta": "பத்தில் பங்குகளாக, {2/5} = {4/10}, {1/2} = {5/10}." },
+        "options": [
+          { "id": "a", "text": { "en": "{2/5}", "ta": "{2/5}" }, "misconception": "BIGGER_DENOMINATOR",
+            "explanation": { "en": "5 is bigger than 2, but fifths are smaller pieces than halves. {2/5} is {4/10}, while {1/2} is {5/10}.", "ta": "2-ஐ விட 5 பெரியது, ஆனால் ஐந்தில் பங்குகள் பாதியை விடச் சிறியவை. {2/5} என்பது {4/10}, ஆனால் {1/2} என்பது {5/10}." } },
+          { "id": "b", "text": { "en": "{1/2}", "ta": "{1/2}" }, "correct": true },
+          { "id": "c", "text": { "en": "They cannot be compared because the bottom numbers are different", "ta": "கீழ் எண்கள் வேறாக இருப்பதால் ஒப்பிட முடியாது" }, "misconception": "CANT_COMPARE_DIFFERENT_DENOMINATORS",
+            "explanation": { "en": "Different bottom numbers can still be compared. Change both to tenths and compare the top numbers.", "ta": "கீழ் எண்கள் வேறாக இருந்தாலும் ஒப்பிடலாம். இரண்டையும் பத்தில் பங்குகளாக மாற்றி, மேல் எண்களை ஒப்பிடுங்கள்." } }
+        ]
+      }
+    }
+  ]
+}
