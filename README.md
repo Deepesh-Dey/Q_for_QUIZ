@@ -169,4 +169,3 @@ Each question can be answered only once per session. Times are stored in UTC.
 5. PostgreSQL or Supabase for use by many students at once
 6. Recording the time spent on each question
 7. AI-suggested follow-up questions, checked by a teacher before students see them
-
